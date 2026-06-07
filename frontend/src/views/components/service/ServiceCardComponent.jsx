@@ -20,6 +20,7 @@ export default function ServiceCardComponent({
   title,
   price,
   freelancerName,
+  freelacerJobTitle,
   image,
   isPreview,
   from,
@@ -52,7 +53,7 @@ export default function ServiceCardComponent({
             alt="previewimg"
           />
         )}
-        <small className="text-muted">{freelancerName} • Developer</small>
+        <small className="text-muted">{freelancerName} • {freelacerJobTitle}</small>
         <h6 className="fw-semibold">{title}</h6>
         <hr></hr>
         {orderInfo && <h6>Дата заказа: {"0"+orderDate.getMonth()+".0"+orderDate.getDate()}</h6>}

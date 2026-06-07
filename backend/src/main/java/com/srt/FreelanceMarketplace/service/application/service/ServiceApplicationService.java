@@ -36,6 +36,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.nio.file.Path;
+import java.time.Instant;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
@@ -117,6 +118,7 @@ public class ServiceApplicationService {
         service.setDescription(request.getDescription());
         service.setSubcategory(subcategory);
         service.setPrice(request.getType() == ServiceTypeEnum.FREE ? 0 : request.getPrice());
+        service.setUpdatedAt(Instant.now());
         service.setType(request.getType());
 
         serviceImageDomainService.deleteImages(service);

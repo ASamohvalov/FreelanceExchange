@@ -82,19 +82,19 @@ public class OrderController {
         orderService.rejectExtendDeadline(orderExtendId);
     }
 
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_FREELANCER')")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_MODERATOR')")
     @GetMapping("/get")
     public Page<GetOrderResponse> getOrders(@PageableDefault(size = 10) Pageable pageable) {
         return orderService.getOrders(pageable);
     }
 
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_FREELANCER')")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_MODERATOR')")
     @PatchMapping("/complete/{id}/by_moderator")
     public void completeOrder(@PathVariable UUID id) {
         orderService.completeOrder(id);
     }
 
-    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_FREELANCER')")
+    @PreAuthorize("hasAnyRole('ROLE_ADMIN', 'ROLE_MODERATOR')")
     @PatchMapping("/reject/{id}/by_moderator")
     public void rejectOrderByModerator(@PathVariable UUID id) {
         orderService.rejectOrderByModerator(id);

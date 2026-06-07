@@ -17,7 +17,7 @@ export default function ModeratorAsideComponent() {
       </NavLink>
 
       <NavLink
-        to="/admin/orders"
+        to="/moderator/orders"
         className={({ isActive }) => (isActive ? "active" : "")}
       >
         <i className="bi bi-journal-text" /> Заказы

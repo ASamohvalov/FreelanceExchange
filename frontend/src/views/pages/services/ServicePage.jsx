@@ -75,7 +75,7 @@ export default function ServicePage() {
         reviews.reduce((acc, curr) => acc + curr.rating, 0) / reviews.length ||
         0;
 
-      setServiceReviewRating(average);
+      setServiceReviewRating(average.toFixed(2));
 
       if (isAuth()) {
         const reviewCheckResponse = await sendCanReviewRequest(id);

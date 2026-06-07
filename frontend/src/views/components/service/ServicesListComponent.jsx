@@ -48,6 +48,7 @@ export default function ServicesListComponent({
                     " " +
                     (service?.freelancer?.lastName || me.lastName)
                   }
+                  freelacerJobTitle={service?.freelancer?.jobTitle}
                   image={service.imageURL || null}
                   from={location.pathname}
                 />
